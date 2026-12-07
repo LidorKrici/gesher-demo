@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gesher B1 · הורדת האפליקציה</title>
+  <meta name="description" content="הורדת אפליקציית Gesher B1 לאנדרואיד, ושימוש באייפון דרך הדפדפן.">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../icons/Icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Demo download page. Kept in gesher_app/web/download so every web build carries it.
+       The APK itself lives in the gesher-demo repository's latest GitHub release. -->
+  <style>
+    :root {
+      --primary: #3E5A2E;
+      --primary-dark: #2C4220;
+      --primary-soft: #E4EAD6;
+      --highlight: #F2DE8A;
+      --heading: #1F2A1C;
+      --text: #1F2A1C;
+      --muted: #5C6655;
+      --bg: #F6F4EE;
+      --surface: #FFFFFF;
+      --tint: #F1F0E8;
+      --border: #E2E0D6;
+      --warning: #7A5400;
+      --warning-soft: #FBF2D3;
+      --warning-border: #EBD58E;
+      --radius: 16px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Assistant", "Segoe UI", Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+    a { color: var(--primary); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+    header.bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    header.bar .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 64px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--heading); }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; display: block; }
+    .brand span { font-weight: 800; font-size: 20px; letter-spacing: -0.01em; }
+    .back { font-weight: 600; text-decoration: none; padding: 10px 4px; }
+    .back:hover { text-decoration: underline; }
+
+    .hero { padding: 40px 0 24px; }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 6vw, 44px);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 19px; max-width: 60ch; }
+    .demo-tag {
+      display: inline-block; margin-bottom: 14px;
+      background: var(--highlight); color: var(--heading);
+      font-weight: 700; font-size: 15px;
+      padding: 4px 12px; border-radius: 999px;
+    }
+
+    .grid { display: grid; gap: 16px; grid-template-columns: 1fr; padding-bottom: 24px; }
+    @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex; flex-direction: column;
+    }
+    .card.recommended { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .card-head svg { flex: none; }
+    .card h2 { margin: 0; font-size: 26px; font-weight: 800; color: var(--heading); }
+    .card .lead { margin: 0 0 18px; color: var(--muted); }
+    .for-you {
+      display: none; margin-inline-start: auto;
+      background: var(--primary-soft); color: var(--primary-dark);
+      font-size: 14px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    }
+    .card.recommended .for-you { display: inline-block; }
+
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 56px; padding: 12px 20px;
+      border-radius: 14px; border: 2px solid var(--primary);
+      background: var(--primary); color: #FFFFFF;
+      font: inherit; font-size: 19px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+    .btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 3px solid var(--highlight); outline-offset: 3px; }
+    .btn.outline { background: transparent; color: var(--primary); }
+    .btn.outline:hover { background: var(--primary-soft); }
+    .btn small { font-weight: 600; opacity: 0.85; font-size: 15px; }
+
+    ol.steps { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    ol.steps li {
+      counter-increment: step;
+      position: relative;
+      padding-inline-start: 44px;
+      margin-bottom: 14px;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute; inset-inline-start: 0; top: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--primary-soft); color: var(--primary-dark);
+      font-weight: 800; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .note {
+      margin-top: auto;
+      background: var(--warning-soft); border: 1px solid var(--warning-border);
+      border-radius: 12px; padding: 12px 14px;
+      font-size: 16px; color: var(--heading);
+    }
+    .note strong { color: var(--warning); }
+
+    .qr {
+      display: none;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px 24px; margin-bottom: 16px;
+      align-items: center; gap: 24px;
+    }
+    .qr svg { width: 148px; height: 148px; flex: none; border-radius: 8px; }
+    .qr h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; color: var(--heading); }
+    .qr p { margin: 0; color: var(--muted); }
+    .qr > div { min-width: 0; }
+    .qr code {
+      font-family: inherit; direction: ltr; unicode-bidi: embed; color: var(--heading); font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    body.is-desktop .qr { display: flex; }
+    /* A narrow computer window: the QR code is not needed and would crowd the text. */
+    @media (max-width: 600px) { body.is-desktop .qr { display: none; } }
+    .hero, .card { min-width: 0; }
+
+    footer { padding: 8px 0 40px; color: var(--muted); font-size: 15px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <img src="../icons/Icon-192.png" alt="">
+        <span>Gesher B1</span>
+      </a>
+      <a class="back" href="../">חזרה לאתר</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="demo-tag">גרסת הדגמה</span>
+      <h1>האפליקציה בטלפון שלכם</h1>
+      <p>זו גרסת הדגמה עם נתונים לדוגמה, בלי משפחות ומטפלות אמיתיות. אפשר לעבור על כל המסכים בחופשיות.</p>
+    </section>
+
+    <section class="qr" aria-label="סריקה מהטלפון">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges" role="img" aria-label="ברקוד לעמוד הזה"><path fill="#FFFFFF" d="M0 0h35v35H0z"/><path stroke="#1F2A1C" d="M1 1.5h7m1 0h2m1 0h3m2 0h2m1 0h2m2 0h1m2 0h7M1 2.5h1m5 0h1m1 0h1m4 0h1m2 0h1m1 0h1m2 0h3m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h3m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m2 0h1m1 0h1m3 0h5m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m8 0h1m2 0h1m1 0h1m1 0h1M1 9.5h1m1 0h2m1 0h3m1 0h4m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2M1 10.5h1m1 0h1m2 0h1m4 0h2m6 0h3m1 0h2m2 0h2m1 0h2m1 0h1M2 11.5h1m4 0h7m1 0h1m1 0h2m4 0h4m1 0h3m1 0h2M2 12.5h1m6 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1M2 13.5h3m1 0h3m1 0h2m1 0h1m5 0h1m3 0h2m1 0h1m1 0h3m2 0h1M3 14.5h4m1 0h1m2 0h1m1 0h1m3 0h1m1 0h1m5 0h1m2 0h1m3 0h1M2 15.5h1m3 0h3m2 0h1m2 0h4m4 0h2m1 0h1m1 0h4M1 16.5h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h4m1 0h1m1 0h2m2 0h2M1 17.5h4m2 0h2m1 0h1m1 0h1m3 0h1m2 0h5m2 0h2m1 0h1m1 0h1M1 18.5h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h2m1 0h2m1 0h7m1 0h2m1 0h2M2 19.5h1m1 0h1m1 0h2m1 0h2m2 0h2m1 0h3m4 0h1m1 0h5m1 0h2M1 20.5h1m1 0h2m4 0h2m1 0h1m7 0h1m2 0h4m2 0h1m2 0h1M1 21.5h2m1 0h1m1 0h7m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m3 0h3M1 22.5h1m2 0h1m1 0h1m2 0h2m2 0h4m2 0h1m4 0h1m2 0h1m3 0h1m1 0h1M3 23.5h2m2 0h5m1 0h1m3 0h3m4 0h1m1 0h1m3 0h4M2 24.5h1m1 0h2m2 0h1m2 0h2m4 0h1m1 0h1m1 0h1m3 0h2m1 0h2m2 0h2M1 25.5h1m1 0h2m1 0h5m3 0h3m1 0h1m1 0h1m2 0h1m1 0h5M9 26.5h3m2 0h1m1 0h3m1 0h2m2 0h2m3 0h2m1 0h1M1 27.5h7m1 0h2m1 0h3m2 0h1m2 0h2m1 0h3m1 0h1m1 0h1M1 28.5h1m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m4 0h4m3 0h4M1 29.5h1m1 0h3m1 0h1m2 0h1m4 0h2m1 0h1m1 0h10m1 0h3M1 30.5h1m1 0h3m1 0h1m1 0h2m3 0h1m4 0h1m3 0h2m3 0h1m1 0h2m1 0h1M1 31.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h2m7 0h2m1 0h2M1 32.5h1m5 0h1m4 0h1m1 0h5m4 0h4m1 0h2m3 0h1M1 33.5h7m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg>
+      <div>
+        <h2>סורקים מהטלפון</h2>
+        <p>מכוונים את מצלמת הטלפון לברקוד, והעמוד הזה נפתח בטלפון.</p>
+        <p>או מקלידים בדפדפן של הטלפון: <code>lidorkrici.github.io/gesher-demo/download</code></p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card" id="android">
+        <div class="card-head">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3E5A2E" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.18c-1.79 0-3.47.4-4.92 1.12L5.22 6.08a.38.38 0 0 0-.66.38L6.4 9.64A10.6 10.6 0 0 0 1 18h22a10.6 10.6 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          <h2>אנדרואיד</h2>
+          <span class="for-you">מתאים לטלפון הזה</span>
+        </div>
+        <p class="lead">מתקינים את האפליקציה ישירות, בלי חנות.</p>
+        <a class="btn" href="https://github.com/LidorKrici/gesher-demo/releases/latest/download/gesher-demo.apk" download>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+          הורדה לאנדרואיד <small>(25MB)</small>
+        </a>
+        <ol class="steps">
+          <li>לוחצים על הכפתור. הקובץ יורד לטלפון.</li>
+          <li>פותחים את הקובץ מההתראה, או מתיקיית ההורדות.</li>
+          <li>אם הטלפון שואל, מאשרים התקנה מהמקור הזה ולוחצים "התקנה".</li>
+        </ol>
+        <div class="note"><strong>אם מופיעה אזהרה של Google Play Protect:</strong> זה צפוי בגרסת הדגמה שלא הגיעה מהחנות. לוחצים "פרטים נוספים" ואז "התקנה בכל זאת".</div>
+      </article>
+
+      <article class="card" id="iphone">
+        <div class="card-head">
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3E5A2E" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31a4.04 4.04 0 0 0-3.18-1.72c-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76a4.24 4.24 0 0 0-3.58 2.18c-1.53 2.65-.39 6.57 1.1 8.72.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13a9.3 9.3 0 0 0 1.2-2.47 3.83 3.83 0 0 1-2.3-3.48zM14.2 6.13A3.82 3.82 0 0 0 15.1 3.4a3.9 3.9 0 0 0-2.52 1.3 3.64 3.64 0 0 0-.92 2.64 3.22 3.22 0 0 0 2.54-1.2z"/></svg>
+          <h2>אייפון</h2>
+          <span class="for-you">מתאים לטלפון הזה</span>
+        </div>
+        <p class="lead">באייפון האפליקציה תגיע ל-App Store. עד אז משתמשים באותה אפליקציה דרך הדפדפן, והיא נראית ועובדת אותו דבר.</p>
+        <a class="btn outline" href="../">פתיחת האפליקציה בדפדפן</a>
+        <ol class="steps">
+          <li>פותחים את הקישור בספארי.</li>
+          <li>לוחצים על כפתור השיתוף (הריבוע עם החץ למעלה).</li>
+          <li>בוחרים "הוספה למסך הבית". מעכשיו האפליקציה נפתחת מהאייקון, כמו כל אפליקציה.</li>
+        </ol>
+      </article>
+    </section>
+
+    <footer>Gesher B1 · גרסת הדגמה</footer>
+  </main>
+
+  <script>
+    // Put the card for this phone first and mark it; show the QR code on computers only.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var android = /Android/i.test(ua);
+      var body = document.body;
+      if (android) {
+        body.classList.add('is-android');
+        document.getElementById('android').classList.add('recommended');
+      } else if (ios) {
+        body.classList.add('is-ios');
+        var card = document.getElementById('iphone');
+        card.classList.add('recommended');
+        card.parentNode.insertBefore(card, card.parentNode.firstChild);
+      } else {
+        body.classList.add('is-desktop');
+      }
+    })();
+  </script>
+</body>
+</html>
