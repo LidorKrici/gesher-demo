@@ -136,6 +136,8 @@
       font-size: 16px; color: var(--heading);
     }
     .note strong { color: var(--warning); }
+    .update-note { margin: 12px 0 0; font-size: 16px; color: var(--muted); }
+    .update-note strong { color: var(--heading); }
 
     .qr {
       display: none;
@@ -206,9 +208,11 @@
         <ol class="steps">
           <li>לוחצים על הכפתור. הקובץ יורד לטלפון.</li>
           <li>פותחים את הקובץ מההתראה, או מתיקיית ההורדות.</li>
-          <li>אם הטלפון שואל, מאשרים התקנה מהמקור הזה ולוחצים "התקנה".</li>
+          <li>אם מופיע "מטעמי אבטחה, לא ניתן להתקין": לוחצים "הגדרות", מדליקים "אפשר מהמקור הזה" וחוזרים אחורה. צריך לעשות את זה רק פעם אחת.</li>
+          <li>לוחצים "התקנה".</li>
         </ol>
-        <div class="note"><strong>אם מופיעה אזהרה של Google Play Protect:</strong> זה צפוי בגרסת הדגמה שלא הגיעה מהחנות. לוחצים "פרטים נוספים" ואז "התקנה בכל זאת".</div>
+        <div class="note"><strong>אם מופיעה אזהרה של Google Play Protect:</strong> זה צפוי באפליקציה שלא הגיעה מהחנות. לוחצים "פרטים נוספים" ואז "התקנה בכל זאת". אין צורך לכבות את Play Protect או הגדרות אבטחה אחרות.</div>
+        <p class="update-note"><strong>כבר הותקנה גרסה קודמת והתקנה נכשלת?</strong> מוחקים את האפליקציה הישנה מהטלפון ומתקינים שוב. זה נדרש פעם אחת בלבד.</p>
       </article>
 
       <article class="card" id="iphone">
